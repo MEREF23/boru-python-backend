@@ -256,7 +256,10 @@ Kayıtları kullanıcıya doğal bir dille aktar.
         if not answer:
             raise HTTPException(
                 status_code=502,
-                detail="AI response format was not recognized."
+		detail={
+			"message": "AI response format was not recognized.",
+            		"cloudflare_result": result
+		}
             )
 
         return answer
